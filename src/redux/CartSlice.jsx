@@ -1,96 +1,67 @@
-import React, { useState } from "react";
+import { createSlice } from "@reduxjs/toolkit";
 
-function CartItem() {
-  const [quantity, setQuantity] =
-    useState(1);
+const initialState = {
+  items: [],
+};
 
-  const unitPrice = 25;
+const cartSlice = createSlice({
+  name: "cart",
+  initialState,
 
-  const totalCost =
-    quantity * unitPrice;
+  reducers: {
+    addItem: (state, action) => {
+      const itemExists =
+        state.items.find(
+          (item) =>
+            item.id ===
+            action.payload.id
+        );
 
-  const increaseQuantity = () => {
-    setQuantity(quantity + 1);
-  };
+      if (itemExists) {
+        itemExists.quantity += 1;
+      } else {
+        state.items.push({
+          ...action.payload,
+          quantity: 1,
+        });
+      }
+    },
 
-  const decreaseQuantity = () => {
-    if (quantity > 1) {
-      setQuantity(quantity - 1);
-    }
-  };
+    removeItem: (
+      state,
+      action
+    ) => {
+      state.items =
+        state.items.filter(
+          (item) =>
+            item.id !==
+            action.payload
+        );
+    },
 
-  return (
-    <div
-      style={{
-        border: "1px solid white",
-        padding: "20px",
-        marginTop: "30px",
-      }}
-    >
-      <h1>Shopping Cart</h1>
+    updateQuantity: (
+      state,
+      action
+    ) => {
+      const item =
+        state.items.find(
+          (item) =>
+            item.id ===
+            action.payload.id
+        );
 
-      <img
-        src="https://images.unsplash.com/photo-1545241047-6083a3684587"
-        alt="Snake Plant"
-        width="200"
-      />
+      if (item) {
+        item.quantity =
+          action.payload.quantity;
+      }
+    },
+  },
+});
 
-      <h2>Snake Plant</h2>
+export const {
+  addItem,
+  removeItem,
+  updateQuantity,
+} = cartSlice.actions;
 
-      <p>
-        Unit Price: ${unitPrice}
-      </p>
-
-      <p>
-        Quantity: {quantity}
-      </p>
-
-      <p>
-        Total Cost: ${totalCost}
-      </p>
-
-      <div>
-        <button
-          onClick={
-            decreaseQuantity
-          }
-        >
-          -
-        </button>
-
-        <button
-          onClick={
-            increaseQuantity
-          }
-        >
-          +
-        </button>
-      </div>
-
-      <br />
-
-      <button>
-        Delete Item
-      </button>
-
-      <h2>
-        Total Cart Amount:
-        ${totalCost}
-      </h2>
-
-      <button>
-        Continue Shopping
-      </button>
-
-      <button
-        style={{
-          marginLeft: "10px",
-        }}
-      >
-        Checkout
-      </button>
-    </div>
-  );
-}
-
-export default CartItem;
+export default cartSlice.reducer;

@@ -1,6 +1,8 @@
-import React, { useState } from "react";
+import React from "react";
+import { useDispatch } from "react-redux";
+import { addItem } from "../redux/CartSlice";
 
-const plants = [
+const plantsArray = [
   {
     id: 1,
     name: "Snake Plant",
@@ -21,7 +23,7 @@ const plants = [
     id: 3,
     name: "Aloe Vera",
     price: 20,
-    category: "Succulents",
+    category: "Indoor Plants",
     image:
       "https://images.unsplash.com/photo-1512428813834-c702c7702b78",
   },
@@ -29,40 +31,40 @@ const plants = [
     id: 4,
     name: "Cactus",
     price: 18,
-    category: "Succulents",
+    category: "Medicinal Plants",
     image:
       "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a",
   },
   {
     id: 5,
-    name: "Rose Plant",
-    price: 35,
-    category: "Flowering Plants",
+    name: "Tulsi",
+    price: 15,
+    category: "Medicinal Plants",
     image:
-      "https://images.unsplash.com/photo-1490750967868-88aa4486c946",
+      "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735",
   },
   {
     id: 6,
-    name: "Orchid",
-    price: 40,
-    category: "Flowering Plants",
+    name: "Mint Plant",
+    price: 12,
+    category: "Medicinal Plants",
     image:
-      "https://images.unsplash.com/photo-1468327768560-75b778cbb551",
+      "https://images.unsplash.com/photo-1471193945509-9ad0617afabf",
   },
 ];
 
 function ProductList() {
-  const [cartCount, setCartCount] =
-    useState(0);
+  const dispatch = useDispatch();
 
-  const addToCart = () => {
-    setCartCount(cartCount + 1);
+  const handleAddToCart = (
+    plant
+  ) => {
+    dispatch(addItem(plant));
   };
 
   const categories = [
     "Indoor Plants",
-    "Succulents",
-    "Flowering Plants",
+    "Medicinal Plants",
   ];
 
   return (
@@ -79,7 +81,26 @@ function ProductList() {
       >
         <h2>Paradise Nursery</h2>
 
-        <h3>Cart Items: {cartCount}</h3>
+        <div>
+          <a
+            href="/"
+            style={{
+              color: "white",
+              marginRight: "15px",
+            }}
+          >
+            Home
+          </a>
+
+          <a
+            href="/cart"
+            style={{
+              color: "white",
+            }}
+          >
+            Cart
+          </a>
+        </div>
       </nav>
 
       <h1>Our Plants</h1>
@@ -96,7 +117,7 @@ function ProductList() {
               marginBottom: "30px",
             }}
           >
-            {plants
+            {plantsArray
               .filter(
                 (plant) =>
                   plant.category ===
@@ -127,7 +148,11 @@ function ProductList() {
                   </p>
 
                   <button
-                    onClick={addToCart}
+                    onClick={() =>
+                      handleAddToCart(
+                        plant
+                      )
+                    }
                   >
                     Add To Cart
                   </button>
